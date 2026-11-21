@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mis Gastos">
+<title>Mis Gastos</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #09090b; overflow: hidden; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #09090b; }
+  #splash { position: fixed; inset: 0; display: grid; place-items: center; background: #09090b; color: #8b8b96;
+    font: 600 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; transition: opacity .3s; z-index: 2; }
+  #splash img { width: 84px; height: 84px; border-radius: 20px; display: block; margin: 0 auto 14px; }
+  #splash.hide { opacity: 0; pointer-events: none; }
+  #msg { max-width: 300px; text-align: center; padding: 0 20px; }
+  #msg a { color: #c8f169; }
+</style>
+</head>
+<body>
+<div id="splash"><div id="msg"><img src="icon-192.png" alt="">Cargando…</div></div>
+<script>
+  // ⬇️ PEGÁ ACÁ el link de tu web app (Implementar → Administrar implementaciones → URL que termina en /exec)
+  const APP_URL = 'https://script.google.com/macros/s/AKfycbxNR2Q_MWtc8dvDDPJV4x33VsbsbJ0OGrzYdVDQHRYgOGi65VmRCuxIDqDYIXYMaypaDA/exec';
+
+  const splash = document.getElementById('splash'), msg = document.getElementById('msg');
+  if (!/^https:\/\/script\.google\.com\/.+\/exec/.test(APP_URL)) {
+    msg.innerHTML = '<img src="icon-192.png" alt="">Falta pegar el link de la app en <b>index.html</b> (la línea que dice APP_URL).';
+  } else if (!navigator.onLine) {
+    msg.innerHTML = '<img src="icon-192.png" alt="">Sin conexión. Conectate y volvé a abrir la app.';
+  } else {
+    const f = document.createElement('iframe');
+    f.src = APP_URL;
+    f.allow = 'clipboard-write';
+    f.onload = () => splash.classList.add('hide');
+    document.body.appendChild(f);
+    // Si en 15 s no cargó, probablemente sea el login de Google dentro de la app
+    setTimeout(() => {
+      if (!splash.classList.contains('hide')) {
+        msg.innerHTML = '<img src="icon-192.png" alt="">Está tardando. Si no carga, <a href="' + APP_URL + '" target="_blank" rel="noopener">abrila en Chrome</a> una vez para iniciar sesión en Google y volvé a abrir la app.';
+      }
+    }, 15000);
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
