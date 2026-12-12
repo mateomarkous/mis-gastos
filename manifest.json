@@ -14,5 +14,13 @@
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Cargar gasto", "short_name": "Cargar gasto", "description": "Abre Banco para cargar un gasto", "url": "./?go=banco",
+      "icons": [{ "src": "upload-2ca10578595bbe94.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Pagos", "short_name": "Pagos", "description": "Abre la lista de pagos del mes", "url": "./?go=pagos",
+      "icons": [{ "src": "upload-aea2d502b7d2016e.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "USD", "short_name": "USD", "description": "Abre tus gastos en dólares", "url": "./?go=usd",
+      "icons": [{ "src": "upload-f596ac9a92c39766.png", "sizes": "96x96", "type": "image/png" }] }
   ]
 }

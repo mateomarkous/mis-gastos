@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,38 +13,157 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  html, body { margin: 0; height: 100%; background: #09090b; overflow: hidden; }
-  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #09090b; }
-  #splash { position: fixed; inset: 0; display: grid; place-items: center; background: #09090b; color: #8b8b96;
-    font: 600 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; transition: opacity .3s; z-index: 2; }
+  :root { --bg: #f3f3f5; --card: #fff; --card2: #f1f1f4; --ink: #0b0b0d; --mut: #6e6e7a; --line: #e7e7ec; --big: #3f6212; --neg: #e11d48; --warn: #c2410c;
+    --shadow: 0 1px 2px rgba(16,16,24,.05), 0 8px 24px rgba(16,16,24,.07); }
+  html.dark { --bg: #09090b; --card: #131316; --card2: #1b1b20; --ink: #f4f4f5; --mut: #8b8b96; --line: #24242a; --big: #c8f169; --neg: #fb7185; --warn: #fb923c;
+    --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 10px 28px rgba(0,0,0,.45); }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
+  body { font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body.app { overflow: hidden; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); }
+  #splash { position: fixed; inset: 0; display: grid; place-items: center; background: var(--bg); color: var(--mut);
+    font-weight: 600; font-size: 14px; transition: opacity .3s; z-index: 2; }
   #splash img { width: 84px; height: 84px; border-radius: 20px; display: block; margin: 0 auto 14px; }
   #splash.hide { opacity: 0; pointer-events: none; }
   #msg { max-width: 300px; text-align: center; padding: 0 20px; }
-  #msg a { color: #c8f169; }
+  #msg a { color: var(--ink); font-weight: 700; }
+  /* copia del Inicio para ver sin señal (solo lectura) */
+  #off { display: none; padding: calc(18px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom)); max-width: 560px; margin: 0 auto; }
+  body.sin #off { display: block; }
+  #off h1 { font-size: 24px; font-weight: 800; letter-spacing: -.03em; margin: 2px 2px 2px; }
+  .sub { color: var(--mut); font-size: 13px; margin: 0 2px 14px; }
+  .aviso { background: #fef3c7; color: #92400e; border-radius: 16px; padding: 12px 14px; font-size: 14px; margin-bottom: 14px; }
+  html.dark .aviso { background: #3b2a0b; color: #fbbf24; }
+  .card { background: var(--card); border-radius: 20px; padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  html.dark .card { border: 1px solid var(--line); }
+  .top { display: flex; justify-content: space-between; align-items: center; color: var(--mut); font-size: 13px; font-weight: 600; }
+  .pill { background: var(--card2); border-radius: 99px; padding: 4px 10px; font-size: 12px; color: var(--ink); }
+  .big { font-size: 34px; font-weight: 800; letter-spacing: -.03em; color: var(--big); margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+  .big.neg { color: var(--neg); }
+  .cap { color: var(--mut); font-size: 13px; }
+  .hr { height: 1px; background: var(--line); margin: 14px 0; }
+  .v { font-size: 19px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .tiles .card { margin: 0; padding: 14px 16px; }
+  .bar { height: 8px; background: var(--card2); border-radius: 99px; overflow: hidden; margin: 10px 0 2px; }
+  .bar div { height: 100%; background: var(--big); border-radius: 99px; }
+  .ch { font-size: 13px; font-weight: 700; color: var(--mut); margin: 0 2px 8px; }
+  .lista { padding: 4px 16px; }
+  .it { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .it:first-child { border-top: 0; }
+  .it .n { flex: 1; min-width: 0; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .it .t { font-size: 12px; font-weight: 600; color: var(--mut); margin-top: 2px; }
+  .it .t.bad { color: var(--neg); } .it .t.warn { color: var(--warn); }
+  .it .m { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .vacio { text-align: center; color: var(--mut); padding: 20px 10px; }
+  .btn { border: 0; border-radius: 14px; background: var(--ink); color: var(--bg); font: inherit; font-weight: 700; padding: 14px 16px; width: 100%;
+    margin-top: 4px; box-shadow: var(--shadow); cursor: pointer; }
 </style>
 </head>
-<body>
+<body class="app">
 <div id="splash"><div id="msg"><img src="icon-192.png" alt="">Cargando…</div></div>
+<div id="off"></div>
 <script>
-  // ⬇️ PEGÁ ACÁ el link de tu web app (Implementar → Administrar implementaciones → URL que termina en /exec)
+  /* Link de la web app (Implementar → Gestionar implementaciones → URL que termina en /exec) */
   const APP_URL = 'https://script.google.com/macros/s/AKfycbxNR2Q_MWtc8dvDDPJV4x33VsbsbJ0OGrzYdVDQHRYgOGi65VmRCuxIDqDYIXYMaypaDA/exec';
+  const splash = document.getElementById('splash'), msg = document.getElementById('msg'), off = document.getElementById('off');
+  const get = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
-  const splash = document.getElementById('splash'), msg = document.getElementById('msg');
-  if (!/^https:\/\/script\.google\.com\/.+\/exec/.test(APP_URL)) {
-    msg.innerHTML = '<img src="icon-192.png" alt="">Falta pegar el link de la app en <b>index.html</b> (la línea que dice APP_URL).';
-  } else if (!navigator.onLine) {
-    msg.innerHTML = '<img src="icon-192.png" alt="">Sin conexión. Conectate y volvé a abrir la app.';
-  } else {
-    const f = document.createElement('iframe');
-    f.src = APP_URL;
-    f.allow = 'clipboard-write';
-    f.onload = () => splash.classList.add('hide');
-    document.body.appendChild(f);
-    // Si en 15 s no cargó, probablemente sea el login de Google dentro de la app
+  /* Mismo fondo claro u oscuro que la app, así no hay destello al abrir (la app avisa cuál usás) */
+  function tema(dark) {
+    document.documentElement.classList.toggle('dark', !!dark);
+    document.querySelector('meta[name=theme-color]').content = dark ? '#09090b' : '#f3f3f5';
+  }
+  const t0 = get('mg_dark'); tema(t0 === null ? true : t0);
+  let listo = false, frame = null;
+  const hide = () => splash.classList.add('hide');
+
+  /* La app avisa el tema y manda una copia del Inicio del mes actual (solo para verla sin señal) */
+  const deLaApp = o => /^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(o);
+  window.addEventListener('message', e => {
+    if (!deLaApp(e.origin) || !e.data || typeof e.data !== 'object' || !e.data.mg) return;
+    const m = e.data;
+    if (typeof m.dark === 'boolean') { tema(m.dark); set('mg_dark', m.dark); }
+    if (!listo) { listo = true; hide(); }
+    if (m.mg === 'datos' && m.r && typeof m.r === 'object') {
+      set('mg_snap', { t: +m.t || Date.now(), oculto: !!m.oculto, r: m.r, items: Array.isArray(m.items) ? m.items.slice(0, 8) : [] });
+    }
+  });
+
+  /* Sin señal: muestra la última copia del Inicio, solo para mirar */
+  function el(tag, cls, txt) { const x = document.createElement(tag); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; }
+  function sinSenal() {
+    if (listo) return;
+    document.body.classList.remove('app'); document.body.classList.add('sin'); hide();
+    if (frame) { frame.remove(); frame = null; }
+    dibujar();
+  }
+  function dibujar() {
+    const s = get('mg_snap');
+    off.innerHTML = '';
+    off.appendChild(el('h1', '', 'Mis Gastos'));
+    if (!s || !s.r) {
+      off.appendChild(el('div', 'aviso', 'Sin conexión. Todavía no hay una copia de tu Inicio en este celular: abrí la app una vez con señal y después vas a poder verla sin señal.'));
+      const b = el('button', 'btn', 'Probar de nuevo'); b.onclick = () => location.reload(); off.appendChild(b);
+      return;
+    }
+    const r = s.r, fmt = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const plata = n => (n === null || n === undefined || isNaN(n)) ? '—' : s.oculto ? '$ ••••••' : fmt.format(n).replace(/ /g, ' ');
+    const f = new Date(s.t), dd = n => String(n).padStart(2, '0');
+    off.appendChild(el('div', 'sub', String(r.mes || '')));
+    off.appendChild(el('div', 'aviso', 'Sin señal. Estás viendo lo del ' + dd(f.getDate()) + '/' + dd(f.getMonth() + 1) + ' a las ' + dd(f.getHours()) + ':' + dd(f.getMinutes()) + '. Para cargar o pagar algo, esperá a tener señal.'));
+    const h = el('div', 'card');
+    const top = el('div', 'top'); top.appendChild(el('span', '', 'Libre diario ajustado'));
+    if (r.dias != null) top.appendChild(el('span', 'pill', Math.max(0, r.dias) + ' días restantes'));
+    h.appendChild(top);
+    h.appendChild(el('div', 'big' + (r.lda < 0 ? ' neg' : ''), plata(r.lda)));
+    h.appendChild(el('div', 'cap', 'por día hasta fin de mes'));
+    h.appendChild(el('div', 'hr'));
+    h.appendChild(el('div', 'cap', 'Libre de disponibilidad ajustado'));
+    h.appendChild(el('div', 'v', plata(r.la)));
+    off.appendChild(h);
+    const tl = el('div', 'tiles');
+    [['Saldo final real', r.saldo], ['Gastos pendientes', r.pend]].forEach(([l, v]) => {
+      const c = el('div', 'card'); c.appendChild(el('div', 'cap', l)); c.appendChild(el('div', 'v', plata(v))); tl.appendChild(c);
+    });
+    off.appendChild(tl);
+    if (typeof r.pct === 'number') {
+      const c = el('div', 'card'), tp = el('div', 'top');
+      tp.appendChild(el('span', '', 'Pagado del presupuesto')); tp.appendChild(el('b', '', Math.round(r.pct * 100) + '%'));
+      c.appendChild(tp); const b = el('div', 'bar'), i = el('div'); i.style.width = Math.max(0, Math.min(100, r.pct * 100)).toFixed(1) + '%'; b.appendChild(i); c.appendChild(b);
+      off.appendChild(c);
+    }
+    off.appendChild(el('div', 'ch', 'Pendientes'));
+    const l = el('div', 'card lista');
+    if (!s.items.length) l.appendChild(el('div', 'vacio', 'No tenías otros gastos pendientes.'));
+    s.items.forEach(x => {
+      const it = el('div', 'it'), tx = el('div', 'n');
+      tx.appendChild(document.createTextNode(String(x.n || '')));
+      if (x.v) tx.appendChild(el('div', 't ' + (x.c === 'bad' || x.c === 'warn' ? x.c : ''), String(x.v)));
+      it.appendChild(tx); it.appendChild(el('div', 'm', plata(x.m))); l.appendChild(it);
+    });
+    off.appendChild(l);
+    const b = el('button', 'btn', 'Probar de nuevo'); b.onclick = () => location.reload(); off.appendChild(b);
+  }
+  window.addEventListener('online', () => { if (document.body.classList.contains('sin')) location.reload(); });
+  window.addEventListener('offline', () => { if (!listo) sinSenal(); });
+
+  if (!navigator.onLine) sinSenal();
+  else {
+    frame = document.createElement('iframe');
+    /* Atajos del ícono: ?go=banco, pagos o usd abre la app directo en esa pantalla */
+    const go = (new URLSearchParams(location.search).get('go') || '').replace(/[^a-z]/g, '');
+    frame.src = APP_URL + (go ? '?go=' + go : '');
+    frame.allow = 'clipboard-write';
+    /* por si la app es una versión vieja que no avisa: se saca la pantalla de carga igual */
+    frame.onload = () => setTimeout(hide, 2500);
+    document.body.appendChild(frame);
+    /* Si en 15 s no cargó, probablemente sea el login de Google dentro de la app */
     setTimeout(() => {
-      if (!splash.classList.contains('hide')) {
-        msg.innerHTML = '<img src="icon-192.png" alt="">Está tardando. Si no carga, <a href="' + APP_URL + '" target="_blank" rel="noopener">abrila en Chrome</a> una vez para iniciar sesión en Google y volvé a abrir la app.';
-      }
+      if (listo || splash.classList.contains('hide')) return;
+      if (!navigator.onLine) return sinSenal();
+      msg.innerHTML = '<img src="icon-192.png" alt="">Está tardando. Si no carga, <a href="' + APP_URL + '" target="_blank" rel="noopener">abrila en Chrome</a> una vez para iniciar sesión en Google y volvé a abrir la app.';
     }, 15000);
   }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
