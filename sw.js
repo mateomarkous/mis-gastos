@@ -1,6 +1,6 @@
 // Guarda solo la "cáscara" de la app (íconos y esta página) para que abra rápido y se vea sin señal.
 // Los datos siempre vienen en vivo de tu planilla.
-const CACHE = 'mis-gastos-v3';
+const CACHE = 'mis-gastos-v4';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png',
   './upload-2ca10578595bbe94.png', './upload-aea2d502b7d2016e.png', './upload-f596ac9a92c39766.png'];
 

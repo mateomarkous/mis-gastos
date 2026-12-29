@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#0a0b0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,9 +13,9 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  :root { --bg: #f3f3f5; --card: #fff; --card2: #f1f1f4; --ink: #0b0b0d; --mut: #6e6e7a; --line: #e7e7ec; --big: #3f6212; --neg: #e11d48; --warn: #c2410c;
+  :root { --bg: #f2f4f1; --card: #fff; --card2: #edf0eb; --ink: #0b0b0d; --mut: #5f695f; --line: #e4e8e2; --big: #1c6a34; --neg: #e11d48; --warn: #c2410c;
     --shadow: 0 1px 2px rgba(16,16,24,.05), 0 8px 24px rgba(16,16,24,.07); }
-  html.dark { --bg: #09090b; --card: #131316; --card2: #1b1b20; --ink: #f4f4f5; --mut: #8b8b96; --line: #24242a; --big: #c8f169; --neg: #fb7185; --warn: #fb923c;
+  html.dark { --bg: #0a0b0a; --card: #161816; --card2: #212421; --ink: #f4f4f5; --mut: #9aa09a; --line: #282c28; --big: #c8f169; --neg: #fb7185; --warn: #fb923c;
     --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 10px 28px rgba(0,0,0,.45); }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
   body { font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -35,7 +35,11 @@
   .aviso { background: #fef3c7; color: #92400e; border-radius: 16px; padding: 12px 14px; font-size: 14px; margin-bottom: 14px; }
   html.dark .aviso { background: #3b2a0b; color: #fbbf24; }
   .card { background: var(--card); border-radius: 20px; padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow); }
-  html.dark .card { border: 1px solid var(--line); }
+  /* tarjeta principal: verde como el logo, roja si estás en negativo */
+  .hero { background: linear-gradient(140deg, #2f8f45 0%, #1c6a34 55%, #124a26 100%); color: #fff; border-radius: 26px; }
+  .hero.rojo { background: linear-gradient(140deg, #b3373f 0%, #8c2430 55%, #5f1722 100%); }
+  .hero .top, .hero .cap { color: rgba(255,255,255,.84); } .hero .pill { background: rgba(255,255,255,.18); color: #fff; }
+  .hero .big, .hero .big.neg { color: #fff; font-size: 40px; } .hero .hr { background: rgba(255,255,255,.2); }
   .top { display: flex; justify-content: space-between; align-items: center; color: var(--mut); font-size: 13px; font-weight: 600; }
   .pill { background: var(--card2); border-radius: 99px; padding: 4px 10px; font-size: 12px; color: var(--ink); }
   .big { font-size: 34px; font-weight: 800; letter-spacing: -.03em; color: var(--big); margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
@@ -45,8 +49,8 @@
   .v { font-size: 19px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
   .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
   .tiles .card { margin: 0; padding: 14px 16px; }
-  .bar { height: 8px; background: var(--card2); border-radius: 99px; overflow: hidden; margin: 10px 0 2px; }
-  .bar div { height: 100%; background: var(--big); border-radius: 99px; }
+  .bar { height: 12px; background: var(--card2); border-radius: 99px; overflow: hidden; margin: 10px 0 2px; }
+  .bar div { height: 100%; background: linear-gradient(90deg, #2f8f45, #9bd84a); border-radius: 99px; }
   .ch { font-size: 13px; font-weight: 700; color: var(--mut); margin: 0 2px 8px; }
   .lista { padding: 4px 16px; }
   .it { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
@@ -56,7 +60,7 @@
   .it .t.bad { color: var(--neg); } .it .t.warn { color: var(--warn); }
   .it .m { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .vacio { text-align: center; color: var(--mut); padding: 20px 10px; }
-  .btn { border: 0; border-radius: 14px; background: var(--ink); color: var(--bg); font: inherit; font-weight: 700; padding: 14px 16px; width: 100%;
+  .btn { border: 0; border-radius: 99px; background: var(--ink); color: var(--bg); font: inherit; font-weight: 700; padding: 14px 16px; width: 100%;
     margin-top: 4px; box-shadow: var(--shadow); cursor: pointer; }
 </style>
 </head>
@@ -73,7 +77,7 @@
   /* Mismo fondo claro u oscuro que la app, así no hay destello al abrir (la app avisa cuál usás) */
   function tema(dark) {
     document.documentElement.classList.toggle('dark', !!dark);
-    document.querySelector('meta[name=theme-color]').content = dark ? '#09090b' : '#f3f3f5';
+    document.querySelector('meta[name=theme-color]').content = dark ? '#0a0b0a' : '#f2f4f1';
   }
   const t0 = get('mg_dark'); tema(t0 === null ? true : t0);
   let listo = false, frame = null;
@@ -109,11 +113,11 @@
       return;
     }
     const r = s.r, fmt = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const plata = n => (n === null || n === undefined || isNaN(n)) ? '—' : s.oculto ? '$ ••••••' : fmt.format(n).replace(/ /g, ' ');
+    const plata = n => (n === null || n === undefined || isNaN(n)) ? '—' : s.oculto ? '$ ••••••' : fmt.format(n).replace(/,00$/, '').replace(/\s/g, '\u00a0');
     const f = new Date(s.t), dd = n => String(n).padStart(2, '0');
     off.appendChild(el('div', 'sub', String(r.mes || '')));
     off.appendChild(el('div', 'aviso', 'Sin señal. Estás viendo lo del ' + dd(f.getDate()) + '/' + dd(f.getMonth() + 1) + ' a las ' + dd(f.getHours()) + ':' + dd(f.getMinutes()) + '. Para cargar o pagar algo, esperá a tener señal.'));
-    const h = el('div', 'card');
+    const h = el('div', 'card hero' + (r.lda < 0 || r.la < 0 ? ' rojo' : ''));
     const top = el('div', 'top'); top.appendChild(el('span', '', 'Libre diario ajustado'));
     if (r.dias != null) top.appendChild(el('span', 'pill', Math.max(0, r.dias) + ' días restantes'));
     h.appendChild(top);
